@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Attrition | HR Analytics</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">H</div>
+            <div>
+                <h2>HR Insight</h2>
+                <p>Analytics Platform</p>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <a href="/" class="nav-item active">
+            <span class="nav-icon">▦</span>
+            Dashboard
+        </a>
+
+        <a href="#prediction-form" class="nav-item">
+            <span class="nav-icon">♙</span>
+            Employee Analysis
+        </a>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <div class="note-icon">✦</div>
+                <h3>Smart HR Analytics</h3>
+                <p>Use machine learning to understand employee attrition patterns.</p>
+            </div>
+            <p class="sidebar-footer">Employee Attrition Prediction</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Workspace / Dashboard</p>
+                <h1>Employee Attrition Dashboard</h1>
+            </div>
+
+            <div class="profile">
+                <div class="profile-avatar">HR</div>
+                <div>
+                    <strong>HR Analyst</strong>
+                    <span>Prediction Workspace</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <span class="eyebrow">MACHINE LEARNING · HR ANALYTICS</span>
+                <h2>Understand your workforce better.</h2>
+                <p>
+                    Analyze employee details and estimate whether an employee
+                    may leave the organization using your trained ML model.
+                </p>
+            </div>
+            <div class="welcome-art" aria-hidden="true">
+                <div class="art-circle">
+                    <span>✦</span>
+                </div>
+                <div class="art-card art-card-one">AI Powered</div>
+                <div class="art-card art-card-two">HR Insights</div>
+            </div>
+        </section>
+
+        <!-- Overview Cards -->
+        <section class="overview-grid">
+            <div class="overview-card">
+                <div class="overview-top">
+                    <span class="overview-icon blue">♙</span>
+                    <span class="status">ML Model</span>
+                </div>
+                <p class="metric-label">Prediction System</p>
+                <h3>Employee Attrition</h3>
+                <p class="metric-caption">Classification-based analysis</p>
+            </div>
+
+            <div class="overview-card">
+                <div class="overview-top">
+                    <span class="overview-icon purple">◎</span>
+                    <span class="status">Input</span>
+                </div>
+                <p class="metric-label">Employee Information</p>
+                <h3>9 Features</h3>
+                <p class="metric-caption">Workplace and employee details</p>
+            </div>
+
+            <div class="overview-card">
+                <div class="overview-top">
+                    <span class="overview-icon green">✧</span>
+                    <span class="status">Live</span>
+                </div>
+                <p class="metric-label">Prediction Engine</p>
+                <h3>Random Forest</h3>
+                <p class="metric-caption">Using your saved trained model</p>
+            </div>
+        </section>
+
+        <!-- Prediction Form -->
+        <section class="content-grid" id="prediction-form">
+
+            <div class="form-card">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker">EMPLOYEE PROFILE</span>
+                        <h2>Enter Employee Details</h2>
+                        <p>Fill in the employee's information below.</p>
+                    </div>
+                    <div class="heading-icon">＋</div>
+                </div>
+
+                {% if error %}
+                <div class="alert alert-error">
+                    <strong>Unable to predict</strong>
+                    <p>{{ error }}</p>
+                </div>
+                {% endif %}
+
+                <form method="POST" action="#prediction-form">
+
+                    <div class="form-section-title">
+                        <span class="section-number">01</span>
+                        Employee Metrics
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="satisfaction_level">
+                                Satisfaction Level
+                            </label>
+                            <input type="number"
+                                   id="satisfaction_level"
+                                   name="satisfaction_level"
+                                   min="0" max="1" step="0.01"
+                                   placeholder="e.g. 0.72"
+                                   value="{{ request.form.get('satisfaction_level', '') }}"
+                                   required>
+                            <small>Value between 0 and 1</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="last_evaluation">
+                                Last Evaluation
+                            </label>
+                            <input type="number"
+                                   id="last_evaluation"
+                                   name="last_evaluation"
+                                   min="0" max="1" step="0.01"
+                                   placeholder="e.g. 0.85"
+                                   value="{{ request.form.get('last_evaluation', '') }}"
+                                   required>
+                            <small>Value between 0 and 1</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="number_project">
+                                Number of Projects
+                            </label>
+                            <input type="number"
+                                   id="number_project"
+                                   name="number_project"
+                                   min="1" max="20"
+                                   placeholder="e.g. 4"
+                                   value="{{ request.form.get('number_project', '') }}"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="average_montly_hours">
+                                Average Monthly Hours
+                            </label>
+                            <input type="number"
+                                   id="average_montly_hours"
+                                   name="average_montly_hours"
+                                   min="1" max="744"
+                                   placeholder="e.g. 210"
+                                   value="{{ request.form.get('average_montly_hours', '') }}"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="time_spend_company">
+                                Years at Company
+                            </label>
+                            <input type="number"
+                                   id="time_spend_company"
+                                   name="time_spend_company"
+                                   min="1" max="100"
+                                   placeholder="e.g. 3"
+                                   value="{{ request.form.get('time_spend_company', '') }}"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Work_accident">
+                                Workplace Accident
+                            </label>
+                            <select id="Work_accident"
+                                    name="Work_accident" required>
+                                <option value="">Select an option</option>
+                                <option value="0"
+                                    {% if request.form.get('Work_accident') == '0' %}selected{% endif %}>
+                                    No
+                                </option>
+                                <option value="1"
+                                    {% if request.form.get('Work_accident') == '1' %}selected{% endif %}>
+                                    Yes
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="promotion_last_5years">
+                                Promotion in Last 5 Years
+                            </label>
+                            <select id="promotion_last_5years"
+                                    name="promotion_last_5years" required>
+                                <option value="">Select an option</option>
+                                <option value="0"
+                                    {% if request.form.get('promotion_last_5years') == '0' %}selected{% endif %}>
+                                    No
+                                </option>
+                                <option value="1"
+                                    {% if request.form.get('promotion_last_5years') == '1' %}selected{% endif %}>
+                                    Yes
+                                </option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-section-title second-section">
+                        <span class="section-number">02</span>
+                        Work Information
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="Department">Department</label>
+                            <select id="Department" name="Department" required>
+                                <option value="">Select department</option>
+                                {% for dept in [
+                                    'sales', 'accounting', 'hr', 'technical',
+                                    'support', 'management', 'IT',
+                                    'product_mng', 'marketing', 'RandD'
+                                ] %}
+                                <option value="{{ dept }}"
+                                    {% if request.form.get('Department') == dept %}selected{% endif %}>
+                                    {{ dept.replace('_', ' ') | title }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="salary">Salary Level</label>
+                            <select id="salary" name="salary" required>
+                                <option value="">Select salary level</option>
+                                <option value="low"
+                                    {% if request.form.get('salary') == 'low' %}selected{% endif %}>
+                                    Low
+                                </option>
+                                <option value="medium"
+                                    {% if request.form.get('salary') == 'medium' %}selected{% endif %}>
+                                    Medium
+                                </option>
+                                <option value="high"
+                                    {% if request.form.get('salary') == 'high' %}selected{% endif %}>
+                                    High
+                                </option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="reset" class="reset-button"
+                                onclick="window.location.href='/'">
+                            Reset Form
+                        </button>
+                        <button type="submit" class="predict-button">
+                            <span>✦</span>
+                            Predict Attrition
+                            <span class="button-arrow">→</span>
+                        </button>
+                    </div>
+
+                    <p class="privacy-note">
+                        <span>ⓘ</span>
+                        Results are estimates generated by your trained ML model.
+                    </p>
+                </form>
+            </div>
+
+            <!-- Result Panel -->
+            <aside class="result-card">
+                <div class="result-card-header">
+                    <span class="section-kicker">ANALYSIS OUTPUT</span>
+                    <span class="result-dot"></span>
+                </div>
+
+                <div class="result-illustration">
+                    <div class="illustration-ring ring-one"></div>
+                    <div class="illustration-ring ring-two"></div>
+                    <div class="illustration-center">
+                        <span>✦</span>
+                    </div>
+                    <div class="floating-dot dot-one"></div>
+                    <div class="floating-dot dot-two"></div>
+                </div>
+
+                <h2>Prediction Result</h2>
+                <p class="result-description">
+                    Your employee prediction will appear here after you submit
+                    the form.
+                </p>
+
+                {% if prediction %}
+                    {% if prediction.startswith('Likely to leave') %}
+                    <div class="prediction-output prediction-risk">
+                        <span class="prediction-symbol">!</span>
+                        <div>
+                            <span class="prediction-label">MODEL PREDICTION</span>
+                            <h3>{{ prediction }}</h3>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="prediction-output prediction-stable">
+                        <span class="prediction-symbol">✓</span>
+                        <div>
+                            <span class="prediction-label">MODEL PREDICTION</span>
+                            <h3>{{ prediction }}</h3>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <p class="result-footnote">
+                        This is a prediction, not a certainty. Consider the
+                        wider employee context before making HR decisions.
+                    </p>
+                {% else %}
+                    <div class="empty-result">
+                        <span class="empty-result-icon">↗</span>
+                        <div>
+                            <strong>Awaiting employee data</strong>
+                            <p>Complete the form to generate a prediction.</p>
+                        </div>
+                    </div>
+                {% endif %}
+
+                <div class="result-divider"></div>
+
+                <div class="how-it-works">
+                    <h3>How it works</h3>
+                    <div class="step">
+                        <span class="step-icon">01</span>
+                        <div>
+                            <strong>Enter details</strong>
+                            <p>Provide the employee's work information.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-icon">02</span>
+                        <div>
+                            <strong>Run the model</strong>
+                            <p>The saved classifier analyzes the inputs.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-icon">03</span>
+                        <div>
+                            <strong>Review the result</strong>
+                            <p>Use the output as one source of insight.</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+        </section>
+
+        <footer class="page-footer">
+            <span>HR Insight · Employee Attrition Prediction</span>
+            <span>Academic Machine Learning Project</span>
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>
